@@ -1,0 +1,83 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profile Card Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <main class="container">
+        <header class="page-header">
+            <span class="top-label">VIRTUALWORKS • TASK 2</span>
+            <h1>Profile Card Generator</h1>
+            <p>Create your own digital profile card in seconds.</p>
+        </header>
+
+        <div class="layout">
+            <form id="profile-form" novalidate>
+                <h2>Create your profile</h2>
+                <p class="form-description">Enter your details below.</p>
+
+                <label for="name">Your name</label>
+                <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                >
+                <p class="error field-error" id="name-error"></p>
+
+                <label for="bio">
+                    About you
+                    <span id="bio-count">0 / 280</span>
+                </label>
+                <textarea
+                    id="bio"
+                    name="bio"
+                    rows="5"
+                    maxlength="280"
+                    placeholder="Write something about yourself..."
+                ></textarea>
+                <p class="error field-error" id="bio-error"></p>
+
+                <label for="image_url">Profile image URL</label>
+                <input
+                    id="image_url"
+                    name="image_url"
+                    type="url"
+                    maxlength="500"
+                    placeholder="https://example.com/image.png"
+                >
+                <p class="error field-error" id="image_url-error"></p>
+
+                <button type="submit" id="create">Create my card</button>
+                <p id="message" role="status"></p>
+            </form>
+
+            <section class="preview-section" aria-live="polite">
+                <h2>Live result</h2>
+                <p class="preview-description">
+                    Your profile card will appear here.
+                </p>
+                <div id="card-area">
+                    <div class="empty-state">
+                        <span class="empty-icon">✦</span>
+                        <p>Your card is waiting for you!</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Built with Python, Flask, HTML, CSS and JavaScript</p>
+        </footer>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
